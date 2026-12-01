@@ -1,0 +1,222 @@
+/* Shared chart primitives used by components/*.vue */
+.ch {
+  position: relative;
+  width: 100%;
+}
+
+.ch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--deck-font-sans);
+}
+
+.ch text {
+  font-size: 13px;
+}
+
+.ch text:not([fill]) {
+  fill: var(--google-ink);
+}
+
+.ch .ax text,
+.ch text.mut {
+  font-size: 12px;
+}
+
+.ch .ax text:not([fill]),
+.ch text.mut:not([fill]) {
+  fill: var(--google-muted);
+}
+
+.ch .ax line,
+.ch .ax path {
+  stroke: var(--google-border);
+  stroke-width: 1;
+}
+
+.ch .grid line {
+  stroke: #f1f3f4;
+}
+
+.ch .baseline {
+  stroke: var(--google-ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  opacity: 0.55;
+}
+
+.ch .band {
+  fill: var(--google-gray);
+  opacity: 0.16;
+}
+
+/* Transitions */
+.ch .fade {
+  transition: opacity 0.5s ease var(--delay, 0s);
+}
+
+.ch .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur, 1.2s) ease var(--delay, 0s), opacity 0.5s ease, stroke 0.5s ease;
+}
+
+.ch .draw.on {
+  stroke-dashoffset: 0;
+}
+
+.ch .grow {
+  transform-box: fill-box;
+  transition: transform var(--dur, 0.7s) cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s), opacity 0.5s ease, fill 0.5s ease;
+}
+
+.ch .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--delay, 0s), opacity 0.35s ease var(--delay, 0s);
+}
+
+.ch .slide-in {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s), opacity 0.5s ease var(--delay, 0s);
+}
+
+.ch .recolor {
+  transition: stroke 0.6s ease, fill 0.6s ease, opacity 0.6s ease, stroke-width 0.6s ease;
+}
+
+.ch.ch-reset *,
+.ch-reset.ch * {
+  transition: none !important;
+}
+
+/* "Illustrative data" marker for charts still waiting on real numbers */
+.ch-placeholder {
+  position: absolute;
+  top: -1.6rem;
+  right: 0;
+  z-index: 2;
+  padding: 0.1rem 0.55rem;
+  border: 1px dashed var(--google-yellow);
+  border-radius: 99px;
+  background: #fef7e0;
+  color: #b06000;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Big corner number such as ρ = 0.937 */
+.ch-corner {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.2rem;
+  color: var(--google-ink);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ch-corner small {
+  display: block;
+  color: var(--google-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+/* Box-and-arrow diagrams */
+.ch-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.ch-box {
+  padding: 0.75rem 1.1rem;
+  border: 1.5px solid var(--google-border);
+  border-radius: 0.9rem;
+  background: white;
+  box-shadow: 0 4px 18px rgba(60, 64, 67, 0.08);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  transition: opacity 0.5s ease var(--delay, 0s), transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0s), border-color 0.4s ease, background 0.4s ease;
+}
+
+.ch-box small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--google-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ch-arrow {
+  color: var(--google-gray);
+  font-size: 22px;
+  transition: opacity 0.5s ease var(--delay, 0s);
+}
+
+.ch-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Tighter running footer for the figure layouts */
+.slidev-layout.figure h1 {
+  margin-bottom: 0.3rem;
+}
+
+.slidev-layout .katex {
+  font-size: 1.15em;
+}
+
+/* ---------- Slide-to-slide view transitions ---------- */
+.slidev-layout h1 {
+  width: fit-content;
+  view-transition-name: deck-title;
+}
+
+.slidev-layout.figure .google-kicker,
+.slidev-layout.figure-side .google-kicker {
+  view-transition-name: deck-kicker;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* Text snapshots keep their aspect ratio instead of stretching */
+::view-transition-old(deck-title),
+::view-transition-new(deck-title),
+::view-transition-old(deck-kicker),
+::view-transition-new(deck-kicker) {
+  width: auto;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(deck-kicker),
+::view-transition-new(deck-kicker) {
+  object-position: right bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
